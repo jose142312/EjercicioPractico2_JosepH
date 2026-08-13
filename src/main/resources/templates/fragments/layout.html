@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand brand-mark" th:href="@{/}">MediCare</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMediCare"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navMediCare">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                <li class="nav-item" th:if="${rolActual == 'ADMIN'}"><a class="nav-link" th:href="@{/usuarios}">Usuarios</a></li>
+                <li class="nav-item" th:if="${rolActual == 'ADMIN'}"><a class="nav-link" th:href="@{/roles}">Roles</a></li>
+                <li class="nav-item" th:if="${rolActual != null}"><a class="nav-link" th:href="@{/citas}">Citas</a></li>
+                <li class="nav-item" th:if="${rolActual == 'ADMIN' or rolActual == 'MEDICO'}"><a class="nav-link" th:href="@{/consultas}">Consultas</a></li>
+            </ul>
+            <div th:if="${usuarioAutenticado != null}" class="d-flex align-items-center gap-2 text-white">
+                <small><span th:text="${usuarioAutenticado}"></span> · <strong th:text="${rolActual}"></strong></small>
+                <form th:action="@{/logout}" method="post" class="m-0">
+                    <button class="btn btn-outline-light btn-sm">Salir</button>
+                </form>
+            </div>
+            <div th:if="${usuarioAutenticado == null}" class="d-flex gap-2">
+                <a class="btn btn-outline-light btn-sm" th:href="@{/login}">Ingresar</a>
+                <a class="btn btn-light btn-sm" th:href="@{/registro}">Registrarse</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<footer th:fragment="footer" class="footer py-4 mt-5 border-top bg-white">
+    <div class="container text-center small">MediCare · Gestión de Citas Médicas y Usuarios · Universidad Fidélitas</div>
+</footer>
+
+<div th:fragment="alerts">
+    <div th:if="${mensaje}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${mensaje}"></span><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <span th:text="${error}"></span><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+</div>
+</body>
+</html>
